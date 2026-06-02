@@ -1,0 +1,121 @@
+.animatedButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 32px;
+  border: 2px solid #1C1B1A;
+  font-size: 14px;
+  background-color: transparent;
+  border-radius: 100px;
+  font-weight: 600;
+  color: #1C1B1A;
+  box-shadow: 0 0 0 2px transparent;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  text-decoration: none;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+}
+
+.animatedButton svg {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  fill: #1C1B1A;
+  z-index: 9;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.arr1 {
+  right: 16px;
+}
+
+.arr2 {
+  left: -25%;
+}
+
+.circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 20px;
+  background-color: #4A554A;
+  border-radius: 50%;
+  opacity: 0;
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.text {
+  position: relative;
+  z-index: 1;
+  transform: translateX(-12px);
+  transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* ——— Hover state ——— */
+
+.animatedButton:hover {
+  box-shadow: 0 0 0 12px transparent;
+  color: #F4F3EF;
+  border-radius: 12px;
+}
+
+.animatedButton:hover .arr1 {
+  right: -25%;
+}
+
+.animatedButton:hover .arr2 {
+  left: 16px;
+}
+
+.animatedButton:hover .text {
+  transform: translateX(12px);
+}
+
+.animatedButton:hover svg {
+  fill: #F4F3EF;
+}
+
+/* ——— Active state ——— */
+
+.animatedButton:active {
+  scale: 0.95;
+  box-shadow: 0 0 0 4px #4A554A;
+}
+
+/* ——— Circle expand on hover ——— */
+
+.animatedButton:hover .circle {
+  width: 280px;
+  height: 280px;
+  opacity: 1;
+}
+
+/* ——— Dark theme override for buttons in dark sections ——— */
+
+.animatedButton.darkButton {
+  border-color: #F4F3EF;
+  color: #F4F3EF;
+}
+
+.animatedButton.darkButton svg {
+  fill: #F4F3EF;
+}
+
+.animatedButton.darkButton:hover {
+  border-color: #F4F3EF;
+  color: #1C1B1A; /* Text transitions to dark inside the expanding light/primary circle */
+}
+
+.animatedButton.darkButton:hover svg {
+  fill: #1C1B1A;
+}
+
+.animatedButton.darkButton .circle {
+  background-color: #F4F3EF; /* Expand with Ivory backdrop instead of primary green */
+}
+

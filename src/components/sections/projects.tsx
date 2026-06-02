@@ -1,259 +1,327 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { ExternalLink, Github, ArrowUpRight, TrendingUp, Cpu, Network } from "lucide-react"
+import { useRef, useState, useEffect } from "react"
+import Link from "next/link"
 import { projects } from "@/lib/data"
+import gsap from "gsap"
+import { ScrollTrigger } from "gsap/ScrollTrigger"
+import { useGSAP } from "@gsap/react"
+
+gsap.registerPlugin(ScrollTrigger)
 
 export function Projects() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
+  const sectionRef = useRef<HTMLDivElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const [activeIndex, setActiveIndex] = useState(0)
+
+  useGSAP(
+    () => {
+      const progressBar = document.querySelector(".projects-progress-fill") as HTMLElement
+
+
+
+      const mm = gsap.matchMedia()
+
+      mm.add(
+        {
+          isDesktop: "(min-width: 1024px)",
+          isMobile: "(max-width: 1023px)",
+        },
+        (context) => {
+          const { isDesktop } = context.conditions as { isDesktop: boolean }
+
+          if (isDesktop) {
+            const cards = gsap.utils.toArray<HTMLElement>(".project-card-desktop")
+            if (!cards.length) return
+
+            // Set all cards to initial stacked state
+            cards.forEach((card, index) => {
+              gsap.set(card, {
+                opacity: index === 0 ? 1 : 0,
+                scale: index === 0 ? 1 : 0.85,
+                y: index === 0 ? 0 : 60,
+                zIndex: cards.length - index,
+              })
+            })
+
+            // Master timeline pinned to scroll
+            const masterTl = gsap.timeline({
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "top top",
+                end: () => `+=${cards.length * 100}%`,
+                pin: true,
+                scrub: 1,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => {
+                  // Update active index based on scroll progress
+                  const progress = self.progress
+                  const newIndex = Math.min(
+                    Math.floor(progress * cards.length),
+                    cards.length - 1
+                  )
+                  setActiveIndex(newIndex)
+
+                  // Update progress bar
+                  if (progressBar) {
+                    gsap.set(progressBar, {
+                      scaleY: progress,
+                    })
+                  }
+                },
+              },
+            })
+
+            // Sequential card transitions
+            cards.forEach((card, index) => {
+              if (index < cards.length - 1) {
+                const nextCard = cards[index + 1]
+
+                // Current card: scale down, blur, fade out, and slide up
+                masterTl.to(
+                  card,
+                  {
+                    opacity: 0,
+                    scale: 0.88,
+                    y: -100,
+                    filter: "blur(6px)",
+                    duration: 1,
+                    ease: "power2.inOut",
+                  },
+                  index * 1.5
+                )
+
+                // Next card: scale up, slide in from below, become visible
+                masterTl.fromTo(
+                  nextCard,
+                  {
+                    opacity: 0,
+                    scale: 0.85,
+                    y: 60,
+                    filter: "blur(8px)",
+                  },
+                  {
+                    opacity: 1,
+                    scale: 1,
+                    y: 0,
+                    filter: "blur(0px)",
+                    duration: 1,
+                    ease: "power2.inOut",
+                  },
+                  index * 1.5 + 0.3
+                )
+              }
+            })
+          } else {
+            const cards = gsap.utils.toArray<HTMLElement>(".project-card-mobile")
+            if (!cards.length) return
+
+            // Mobile: simple scroll-triggered staggered reveal
+            cards.forEach((card, index) => {
+              gsap.set(card, { opacity: 1, scale: 1, y: 0, position: "relative" })
+              gsap.fromTo(
+                card,
+                {
+                  y: 60,
+                  opacity: 0,
+                },
+                {
+                  y: 0,
+                  opacity: 1,
+                  ease: "power2.out",
+                  scrollTrigger: {
+                    trigger: card,
+                    start: "top 88%",
+                    end: "top 55%",
+                    scrub: 1,
+                    invalidateOnRefresh: true,
+                  },
+                }
+              )
+            })
+          }
+        }
+      )
     },
-  }
-
-  const cardVariants = {
-    hidden: { y: 50, opacity: 0 },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        type: "spring" as const,
-        stiffness: 80,
-        damping: 15,
-      },
-    },
-  }
-
-  // Render a custom premium interactive preview for each project
-  const renderProjectPreview = (projectId: string) => {
-    switch (projectId) {
-      case "inventario-facturacion":
-        return (
-          <div className="relative w-full h-48 bg-zinc-950 dark:bg-black/40 rounded-t-2xl overflow-hidden border-b border-border/10 flex items-center justify-center p-4">
-            {/* Grid pattern background */}
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:14px_14px] pointer-events-none" />
-            
-            {/* Custom billing dashboard mockup */}
-            <div className="w-full max-w-[240px] bg-background border border-border/40 rounded-xl p-3 shadow-md space-y-2 relative z-10">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] text-muted-foreground font-mono">BILLING_PRO_V1.0</span>
-                <span className="flex items-center gap-1 text-[10px] text-emerald-500 font-medium">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  Live Feed
-                </span>
-              </div>
-              <div className="flex items-baseline gap-1">
-                <span className="text-lg font-bold text-foreground font-mono">$12,480.00</span>
-                <span className="text-[9px] text-emerald-500 flex items-center"><TrendingUp className="w-2.5 h-2.5 mr-0.5" /> +14.2%</span>
-              </div>
-              {/* Mini simulated bar chart */}
-              <div className="h-12 flex items-end justify-between gap-1 pt-1">
-                {[40, 65, 35, 80, 55, 90, 75].map((val, idx) => (
-                  <motion.div
-                    key={idx}
-                    initial={{ height: 0 }}
-                    animate={{ height: `${val}%` }}
-                    transition={{ delay: 0.5 + idx * 0.05, duration: 0.8, ease: "easeOut" }}
-                    className="w-full bg-primary rounded-t-xs"
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        )
-      case "proyecto-medico-iot":
-        return (
-          <div className="relative w-full h-48 bg-zinc-950 dark:bg-black/40 rounded-t-2xl overflow-hidden border-b border-border/10 flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-[radial-gradient(#80808015_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
-            
-            {/* Custom ESP32 Cam / medical feed mockup */}
-            <div className="w-full max-w-[240px] h-[130px] border border-border/40 bg-background/50 rounded-xl relative overflow-hidden flex flex-col justify-between p-3 shadow-md z-10">
-              {/* Crosshair decoration */}
-              <div className="absolute inset-0 border border-primary/10 pointer-events-none flex items-center justify-center">
-                <div className="w-4 h-4 border border-primary/20 rounded-full" />
-              </div>
-              
-              <div className="flex items-center justify-between text-[10px] font-mono text-muted-foreground z-10">
-                <div className="flex items-center gap-1.5">
-                  <Cpu className="w-3.5 h-3.5 text-primary" />
-                  <span>ESP32-CAM</span>
-                </div>
-                <div className="flex items-center gap-1 text-red-500 font-semibold uppercase tracking-wider animate-pulse">
-                  <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
-                  REC
-                </div>
-              </div>
-
-              {/* Patient detection face boundary simulation */}
-              <motion.div
-                animate={{ scale: [0.98, 1.02, 0.98], opacity: [0.7, 0.9, 0.7] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                className="self-center w-20 h-16 border-2 border-dashed border-primary rounded-lg flex items-center justify-center relative"
-              >
-                <span className="absolute top-1 left-1 text-[8px] bg-primary/20 text-primary px-1 rounded font-mono">PACIENTE</span>
-              </motion.div>
-
-              <div className="flex items-center justify-between text-[8px] font-mono text-muted-foreground z-10">
-                <span>FPS: 30</span>
-                <span>RSSI: -64dBm</span>
-              </div>
-            </div>
-          </div>
-        )
-      case "insight-segundo-cerebro":
-        return (
-          <div className="relative w-full h-48 bg-zinc-950 dark:bg-black/40 rounded-t-2xl overflow-hidden border-b border-border/10 flex items-center justify-center p-4">
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808008_1px,transparent_1px),linear-gradient(to_bottom,#80808008_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
-            
-            {/* Custom interactive network graph mockup */}
-            <div className="relative w-full h-full flex items-center justify-center z-10">
-              <Network className="absolute w-28 h-28 text-primary/10 animate-spin-[120s] duration-1000" />
-              
-              {/* Nodes and Links */}
-              <svg className="absolute inset-0 w-full h-full stroke-primary/20 stroke-1 pointer-events-none">
-                <line x1="120" y1="40" x2="70" y2="90" />
-                <line x1="120" y1="40" x2="170" y2="90" />
-                <line x1="70" y1="90" x2="120" y2="140" />
-                <line x1="170" y1="90" x2="120" y2="140" />
-                <line x1="70" y1="90" x2="170" y2="90" />
-              </svg>
-
-              {/* Animated Floating Node Points */}
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute top-[30px] left-[110px] w-5 h-5 rounded-full bg-primary/20 border border-primary flex items-center justify-center shadow-lg"
-              >
-                <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute top-[80px] left-[60px] w-4 h-4 rounded-full bg-accent/20 border border-accent flex items-center justify-center shadow-lg"
-              >
-                <div className="w-1 h-1 rounded-full bg-accent" />
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [0, -4, 0] }}
-                transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-                className="absolute top-[80px] left-[160px] w-4 h-4 rounded-full bg-accent/20 border border-accent flex items-center justify-center shadow-lg"
-              >
-                <div className="w-1 h-1 rounded-full bg-accent" />
-              </motion.div>
-
-              <motion.div
-                animate={{ y: [0, 5, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
-                className="absolute top-[130px] left-[110px] w-5 h-5 rounded-full bg-primary/20 border border-primary flex items-center justify-center shadow-lg"
-              >
-                <div className="w-1.5 h-1.5 rounded-full bg-primary" />
-              </motion.div>
-            </div>
-          </div>
-        )
-      default:
-        return null
-    }
-  }
+    { scope: sectionRef }
+  )
 
   return (
-    <section id="proyectos" className="py-24 border-t border-border/20 max-w-6xl mx-auto px-6">
-      {/* Header with scroll triggers */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-100px" }}
-        transition={{ duration: 0.6 }}
-        className="space-y-4 mb-16"
-      >
-        <span className="text-xs font-semibold tracking-widest text-primary uppercase">
-          01 / TRABAJOS SELECCIONADOS
-        </span>
-        <h2 className="text-4xl md:text-5xl font-antonio font-bold tracking-tight uppercase">
-          Proyectos Destacados
-        </h2>
-      </motion.div>
+    <section
+      ref={sectionRef}
+      id="proyectos"
+      className="relative min-h-screen w-full overflow-visible lg:overflow-hidden bg-gradient-to-b from-[#F4F3EF] to-[#E8E7E3]"
+    >
+      {/* Ambient background effects */}
+      <div className="absolute top-0 left-0 w-full h-full pointer-events-none -z-10">
+        <div className="absolute top-1/3 right-0 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[120px]" />
+        <div className="absolute bottom-1/4 left-0 w-[300px] h-[300px] rounded-full bg-accent/5 blur-[100px]" />
+      </div>
 
-      {/* Projects interactive grid */}
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, margin: "-80px" }}
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-      >
-        {projects.map((project) => (
-          <motion.div
-            key={project.id}
-            variants={cardVariants}
-            whileHover={{ y: -6 }}
-            className="group relative flex flex-col h-full border border-border/50 hover:border-primary/50 rounded-2xl bg-secondary/5 dark:bg-secondary/10 overflow-hidden shadow-xs hover:shadow-lg hover:shadow-primary/5 transition-all duration-300"
-          >
-            {/* Visual Preview */}
-            {renderProjectPreview(project.id)}
+      <div className="relative w-full min-h-screen lg:h-screen flex flex-col">
+        {/* Top Header Bar */}
+        <div className="flex-shrink-0 pt-8 pb-6 px-6 sm:px-10 lg:px-16 flex items-end justify-between">
+          <div>
+            <span className="text-[10px] sm:text-xs font-semibold tracking-[0.25em] text-primary uppercase block mb-2">
+              01 / TRABAJOS SELECCIONADOS
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-6xl font-antonio font-bold tracking-tight uppercase leading-none">
+              Proyectos
+            </h2>
+          </div>
 
-            {/* Content area */}
-            <div className="flex-grow p-6 flex flex-col justify-between space-y-4">
-              <div className="space-y-3">
-                {/* Badges / Tags */}
-                <div className="flex flex-wrap gap-1.5">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="bg-secondary dark:bg-zinc-800/80 text-[10px] text-muted-foreground font-semibold px-2 py-0.5 rounded-full border border-border/20"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+          {/* Desktop: Project counter */}
+          <div className="hidden lg:flex items-center gap-4 text-sm font-mono text-muted-foreground">
+            <span className="text-3xl font-antonio font-bold text-foreground tabular-nums">
+              {String(activeIndex + 1).padStart(2, "0")}
+            </span>
+            <span className="text-muted-foreground/40">/</span>
+            <span className="text-base tabular-nums">
+              {String(projects.length).padStart(2, "0")}
+            </span>
+          </div>
+        </div>
 
-                {/* Title & Year */}
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-xl font-bold font-antonio uppercase tracking-tight text-foreground group-hover:text-primary transition-colors duration-200">
-                    {project.title}
-                  </h3>
-                  <span className="text-xs text-muted-foreground font-mono bg-secondary/50 px-2 py-0.5 rounded-sm border border-border/10">
-                    {project.year}
-                  </span>
-                </div>
+        {/* Desktop: Scroll progress bar (left edge) */}
+        <div className="hidden lg:block absolute left-6 top-1/2 -translate-y-1/2 w-[3px] h-[30vh] rounded-full bg-border/30 overflow-hidden z-30">
+          <div className="projects-progress-fill absolute top-0 left-0 w-full h-full bg-primary rounded-full origin-top" style={{ transform: "scaleY(0)" }} />
+        </div>
 
-                {/* Description */}
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  {project.description}
-                </p>
+        {/* Card Stack Area */}
+        <div
+          ref={containerRef}
+          className="flex-1 relative px-4 sm:px-8 lg:px-16 pb-6 flex items-center justify-center"
+        >
+          {/* Mobile layout: vertical list */}
+          <div className="lg:hidden w-full space-y-8 py-8">
+            {projects.map((project, index) => (
+              <div
+                key={project.id}
+                className="project-card-mobile w-full"
+              >
+                <Link href={`/projects/${project.id}`} className="block group">
+                  <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-card border border-border group-hover:border-primary/40 transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.03)]">
+                    {/* Background Image */}
+                    <div className="absolute inset-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={project.heroImage}
+                        alt={project.title}
+                        className="w-full h-full object-cover opacity-85 group-hover:opacity-95 group-hover:scale-105 transition-all duration-700 select-none pointer-events-none"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+                    </div>
+
+                    {/* Info overlay */}
+                    <div className="absolute bottom-0 left-0 right-0 p-5">
+                      <span className="inline-block px-3 py-1 bg-primary text-primary-foreground text-[9px] font-bold uppercase tracking-widest rounded-full mb-2">
+                        {project.category}
+                      </span>
+                      <h3 className="text-xl font-antonio font-bold uppercase tracking-tight text-white">
+                        {project.title}
+                      </h3>
+                    </div>
+                  </div>
+                </Link>
               </div>
+            ))}
+          </div>
 
-              {/* Action Buttons */}
-              <div className="pt-4 flex items-center gap-4 border-t border-border/10 text-xs">
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 font-semibold text-muted-foreground hover:text-foreground transition-colors duration-200"
+          {/* Desktop layout: stacked full cards */}
+          <div className="hidden lg:block w-full h-full relative">
+            {projects.map((project, index) => (
+              <div
+                key={project.id}
+                className="project-card-desktop absolute inset-0 flex items-center justify-center"
+                style={{
+                  willChange: "transform, opacity, filter",
+                }}
+              >
+                <Link
+                  href={`/projects/${project.id}`}
+                  className="block group w-full h-full"
+                  style={{
+                    pointerEvents: index === activeIndex ? "auto" : "none",
+                  }}
                 >
-                  <Github className="w-4 h-4" />
-                  GitHub
-                </a>
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-primary hover:opacity-80 ml-auto group/link"
-                >
-                  Ver Demo
-                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
-                </a>
+                  <div className="relative w-full h-full rounded-[28px] overflow-hidden bg-card border border-border group-hover:border-primary/45 transition-colors duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.03)]">
+                    {/* Full-bleed project image */}
+                    <div className="absolute inset-0">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={project.heroImage}
+                        alt={project.title}
+                        className="w-full h-full object-cover opacity-85 group-hover:opacity-95 group-hover:scale-[1.03] transition-all duration-1000 ease-out select-none pointer-events-none"
+                      />
+                      {/* Cinematic gradient overlays */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-black/40" />
+                    </div>
+
+                    {/* Bottom content strip */}
+                    <div className="absolute bottom-0 left-0 right-0 p-8 sm:p-10 lg:p-12 flex items-end justify-between">
+                      <div className="space-y-3">
+                        {/* Category pill */}
+                        <span className="inline-block px-4 py-1.5 bg-primary text-primary-foreground text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.2em] rounded-full shadow-lg">
+                          {project.category}
+                        </span>
+
+                        {/* Project title */}
+                        <h3 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-antonio font-bold uppercase tracking-tight text-white group-hover:text-primary transition-colors duration-500 leading-none">
+                          {project.title}
+                        </h3>
+
+                        {/* Short description */}
+                        <p className="text-sm sm:text-base text-white/50 max-w-lg leading-relaxed font-sans hidden sm:block">
+                          {project.description}
+                        </p>
+                      </div>
+
+                      {/* Right side: project number + year */}
+                      <div className="hidden sm:flex flex-col items-end gap-1 text-white/30 font-mono text-xs tracking-widest">
+                        <span className="text-4xl font-antonio font-bold text-white/10">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span>{project.year}</span>
+                      </div>
+                    </div>
+
+                    {/* Hover arrow indicator */}
+                    <div className="absolute top-8 right-8 w-12 h-12 rounded-full border border-white/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500 group-hover:border-primary/40">
+                      <svg
+                        className="w-5 h-5 text-white/60 group-hover:text-primary transition-colors duration-300 -rotate-45"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth={2}
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                  </div>
+                </Link>
               </div>
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
+            ))}
+          </div>
+        </div>
+
+        {/* Bottom: dot indicators (desktop) */}
+        <div className="hidden lg:flex flex-shrink-0 pb-8 justify-center gap-3 items-center">
+          {projects.map((_, index) => (
+            <div
+              key={index}
+              className={`rounded-full transition-all duration-500 ${
+                index === activeIndex
+                  ? "w-8 h-2 bg-primary shadow-[0_0_12px_rgba(74,85,74,0.35)]"
+                  : "w-2 h-2 bg-foreground/15 hover:bg-foreground/30"
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Smooth Gradient Transition to Footer */}
+      <div className="absolute bottom-0 left-0 right-0 h-24 sm:h-32 bg-gradient-to-t from-[#F4F3EF] to-transparent pointer-events-none z-20" />
     </section>
   )
 }

@@ -17,9 +17,32 @@ const antonio = Antonio({
 });
 
 export const metadata: Metadata = {
-  title: "Portafolio Profesional | Diego",
-  description: "Portafolio web profesional desarrollado con Next.js 15, Tailwind CSS y Framer Motion.",
-  keywords: ["Desarrollador Full Stack", "Next.js", "React", "Framer Motion", "IoT", "ESP32", "PHP", "Portafolio"],
+  title: "Diego | Desarrollador Full Stack & IoT | Portafolio Profesional",
+  description: "Explora el portafolio profesional de Diego, desarrollador Full Stack y especialista en IoT. Aplicaciones web de alto rendimiento, automatización de hardware inteligente e interfaces de usuario premium.",
+  icons: {
+    icon: "/elements/ico_page.svg",
+  },
+  keywords: [
+    "Diego Dev",
+    "Desarrollador Full Stack",
+    "Desarrollador IoT",
+    "ESP32-CAM",
+    "Next.js 15",
+    "React",
+    "TypeScript",
+    "Framer Motion",
+    "Tailwind CSS",
+    "Dashboard de Inventario",
+    "Telemedicina",
+    "Segundo Cerebro digital"
+  ],
+  authors: [{ name: "Diego" }],
+  openGraph: {
+    title: "Diego | Desarrollador Full Stack & IoT",
+    description: "Aplicaciones web modernas e integración con dispositivos inteligentes. Explora mis proyectos destacados y trayectoria.",
+    type: "website",
+    locale: "es_ES",
+  },
 };
 
 export default function RootLayout({
@@ -30,8 +53,9 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${inter.variable} ${antonio.variable} h-full scroll-smooth antialiased`}
+      className={`${inter.variable} ${antonio.variable} h-full antialiased`}
       suppressHydrationWarning
+      data-scroll-behavior="smooth"
     >
       <body className="min-h-full flex flex-col bg-background text-foreground transition-colors duration-300 selection:bg-primary/20 selection:text-foreground">
         <Providers>

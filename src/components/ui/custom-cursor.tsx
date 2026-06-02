@@ -80,7 +80,6 @@ export function CustomCursor() {
         }}
         animate={{
           scale: isHovered ? 1.8 : 1,
-          backgroundColor: isHovered ? "var(--primary)" : "var(--primary)",
           opacity: isVisible ? 0.4 : 0,
         }}
         transition={{ type: "tween", ease: "backOut", duration: 0.2 }}

@@ -1,0 +1,80 @@
+.btnFlip {
+  opacity: 1;
+  outline: 0;
+  position: relative;
+  text-align: center;
+  display: inline-block;
+  text-decoration: none;
+  text-transform: uppercase;
+  perspective: 1000px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  vertical-align: middle;
+  border-radius: 9999px;
+}
+
+.btnFlip:hover::after {
+  opacity: 1;
+  transform: translateY(0) rotateX(0deg);
+}
+
+.btnFlip:hover::before {
+  opacity: 0;
+  transform: translateY(50%) rotateX(90deg);
+}
+
+.btnFlip::after {
+  top: 0;
+  left: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  color: #F4F3EF; /* Light Ivory text for contrast */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: absolute;
+  background: #4A554A; /* Back background: Custom brand dark green/gray */
+  content: attr(data-back);
+  transform: translateY(-50%) rotateX(90deg);
+  transform-origin: bottom center;
+  text-align: center;
+  padding: 10px 22px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  border-radius: 9999px;
+}
+
+.btnFlip::before {
+  top: 0;
+  left: 0;
+  opacity: 1;
+  color: #F4F3EF; /* Light Ivory text for contrast */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  position: relative;
+  background: #1C1B1A; /* Front background: Deep Charcoal */
+  content: attr(data-front);
+  transform: translateY(0) rotateX(0deg);
+  transform-origin: top center;
+  text-align: center;
+  padding: 10px 22px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  border-radius: 9999px;
+}
+@media (min-width: 1024px) {
+  .btnFlip::before, .btnFlip::after {
+    font-size: 11px;
+    padding: 10px 24px;
+  }
+}

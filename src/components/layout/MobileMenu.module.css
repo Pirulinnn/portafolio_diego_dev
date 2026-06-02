@@ -1,0 +1,180 @@
+.wrapper {
+  --speed: 0.85s;
+  --ease: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  --size: clamp(90px, 26vmin, 120px);
+  --primary: #1C1B1A;
+  --bg-color: #4A554A;
+  --text-color: #F4F3EF;
+
+  position: fixed;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: 999;
+}
+
+/* ─── Toggle Button ─── */
+.toggleBtn {
+  cursor: pointer;
+  height: 3.5rem;
+  width: 3.5rem;
+  border-radius: 50%;
+  background: #F4F3EF;
+  border: 1px solid rgba(28, 27, 26, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1001;
+  transition: background var(--speed) var(--ease), border-color var(--speed) var(--ease);
+}
+
+.icon {
+  height: 1.5rem;
+  width: 1.5rem;
+  position: absolute;
+  fill: var(--primary);
+  transition: transform var(--speed) var(--ease);
+}
+
+.iconOpen {
+  transform: scale(1);
+}
+
+.iconClose {
+  transform: scale(0);
+}
+
+/* ─── Open states for icons ─── */
+.wrapperOpen .iconOpen {
+  transform: scale(0);
+}
+
+.wrapperOpen .iconClose {
+  transform: scale(1);
+}
+
+.wrapperOpen .toggleBtn {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* ─── Backdrop Blur ─── */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 998;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  background-color: rgba(244, 243, 239, 0.5);
+  cursor: default;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--speed) ease;
+}
+
+.backdropOpen {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ─── Gooey Liquid Content ─── */
+.content {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  filter: url("#goo");
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1000;
+}
+
+.content::after {
+  background: var(--bg-color);
+  content: '';
+  border-radius: 50%;
+  position: absolute;
+  height: var(--size);
+  width: var(--size);
+  top: 3.25rem;
+  left: calc(100vw - 3.25rem);
+  transform: translate(-50%, -50%) scale(0);
+  z-index: -1;
+  transition: all var(--speed) var(--ease);
+}
+
+.wrapperOpen .content::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ─── Floating Circular Items ─── */
+.item {
+  background: var(--bg-color);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  list-style-type: none;
+  font-size: 0.85rem;
+  height: var(--size);
+  width: var(--size);
+  position: absolute;
+  overflow: hidden;
+  place-items: center;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  pointer-events: auto;
+
+  /* Start collapsed at the toggle button origin */
+  top: 3.25rem;
+  left: calc(100vw - 3.25rem);
+  transform: translate(-50%, -50%) scale(0);
+  transition: all var(--speed) var(--ease);
+}
+
+/* ─── Open: items fly out to their unique positions ─── */
+.item1 {
+  transition-delay: 0.05s;
+}
+.item2 {
+  transition-delay: 0.1s;
+}
+.item3 {
+  transition-delay: 0.15s;
+}
+.item4 {
+  transition-delay: 0.2s;
+}
+
+.wrapperOpen .item {
+  top: calc(var(--y) * 1vh);
+  left: calc(var(--x) * 1vw);
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* ─── Link inside each circle ─── */
+.link {
+  align-items: center;
+  color: var(--text-color);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-family: var(--font-antonio), sans-serif;
+  letter-spacing: 0.1em;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  transition: transform 0.2s ease;
+}
+
+.link:hover {
+  transform: scale(1.08);
+}

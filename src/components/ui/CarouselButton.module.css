@@ -1,0 +1,33 @@
+.boxButton {
+  cursor: pointer;
+  border: 3px solid #1C1B1A;
+  background-color: #4A554A;
+  padding-bottom: 6px;
+  transition: 0.05s ease-in-out;
+  user-select: none;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button {
+  background-color: #F4F3EF;
+  border: 3px solid #ffffff;
+  padding: 8px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1C1B1A;
+  transition: background-color 0.2s ease;
+}
+
+.boxButton:hover .button {
+  background-color: #ffffff;
+}
+
+.boxButton:active {
+  padding-bottom: 0;
+  transform: translateY(6px);
+}
