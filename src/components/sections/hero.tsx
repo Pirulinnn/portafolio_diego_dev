@@ -227,25 +227,25 @@ export function Hero() {
     <section
       ref={heroRef}
       id="hero"
-      className="relative min-h-[90vh] flex flex-col justify-center items-center px-4 sm:px-6 pt-28 pb-16 sm:py-20 max-w-6xl mx-auto overflow-visible"
+      className="relative min-h-[90vh] flex flex-col justify-center items-center px-4 sm:px-6 pt-28 pb-16 sm:py-20 w-full overflow-visible"
     >
       {/* Ambient background glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] md:w-[600px] h-[350px] md:h-[600px] rounded-full bg-primary/10 blur-[80px] md:blur-[120px] pointer-events-none -z-10 animate-pulse" />
-      <div className="absolute top-10 right-10 w-24 h-24 rounded-full bg-accent/5 blur-[40px] pointer-events-none -z-10" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[350px] md:w-[600px] h-[350px] md:h-[600px] rounded-full bg-white/5 blur-[80px] md:blur-[120px] pointer-events-none -z-10 animate-pulse" />
+      <div className="absolute top-10 right-10 w-24 h-24 rounded-full bg-white/5 blur-[40px] pointer-events-none -z-10" />
 
-      <div className="w-full space-y-10 relative z-10">
+      <div className="w-full max-w-6xl mx-auto space-y-10 relative z-10">
         {/* Badge */}
         <div className="hero-badge text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary/80 border border-border/40 backdrop-blur-xs text-xs font-semibold tracking-widest text-primary uppercase shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-xs text-xs font-semibold tracking-widest text-white uppercase shadow-xs">
             <Cpu className="w-3.5 h-3.5 animate-pulse" />
-            <span>Desarrollador Full Stack &amp; IoT</span>
+            <span>Desarrollador Full Stack</span>
             <Sparkles className="w-3 h-3 text-amber-400" />
           </div>
         </div>
 
         {/* ===== MOBILE LAYOUT (stacked) ===== */}
         <div className="md:hidden text-center space-y-6">
-          <h1 className="hero-mobile-top hero-text text-5xl sm:text-6xl font-antonio font-bold tracking-tighter uppercase leading-[0.9] select-none text-foreground">
+          <h1 className="hero-mobile-top hero-text text-5xl sm:text-6xl font-antonio font-bold tracking-tighter uppercase leading-[0.9] select-none text-white">
             DISEÑO
           </h1>
 
@@ -255,10 +255,10 @@ export function Hero() {
           </div>
 
           <h1 className="hero-mobile-bottom hero-text text-5xl sm:text-6xl font-antonio font-bold tracking-tighter uppercase leading-[0.9] select-none">
-            <span className="block bg-linear-to-r from-primary via-primary/80 to-accent bg-clip-text text-transparent">
+            <span className="block text-white">
               INTEGRACIÓN
             </span>
-            <span className="block text-foreground">DIGITAL</span>
+            <span className="block text-white">DIGITAL</span>
           </h1>
         </div>
 
@@ -267,10 +267,10 @@ export function Hero() {
           <div className="flex items-center justify-center gap-4 lg:gap-6">
             {/* Left text block */}
             <div className="hero-left-block text-right flex-shrink-0">
-              <span className="hero-text block text-sm font-antonio font-bold tracking-widest text-muted-foreground uppercase mb-2">
+              <span className="hero-text block text-sm font-antonio font-bold tracking-widest text-white/60 uppercase mb-2">
                 Diego.Dev
               </span>
-              <span className="hero-text block text-7xl lg:text-8xl xl:text-9xl font-antonio font-bold tracking-tighter uppercase leading-[0.85] text-foreground select-none">
+              <span className="hero-text block text-7xl lg:text-8xl xl:text-9xl font-antonio font-bold tracking-tighter uppercase leading-[0.85] text-white select-none">
                 DISEÑO
               </span>
             </div>
@@ -283,9 +283,9 @@ export function Hero() {
             {/* Right text block */}
             <div className="hero-right-block text-left flex-shrink-0">
               <span className="hero-text block text-7xl lg:text-8xl xl:text-9xl font-antonio font-bold tracking-tighter uppercase leading-[0.85] select-none">
-                <span className="bg-linear-to-r from-primary via-primary/80 to-accent bg-clip-text text-transparent">INTE&shy;GRACIÓN</span>
+                <span className="text-white">INTE&shy;GRACIÓN</span>
               </span>
-              <p className="hero-text mt-3 text-sm text-muted-foreground max-w-[240px] leading-relaxed">
+              <p className="hero-text mt-3 text-sm text-[#F2F0EF]/85 max-w-[240px] leading-relaxed">
                 Especialista en aplicaciones web de alto rendimiento.
               </p>
             </div>
@@ -293,8 +293,8 @@ export function Hero() {
         </div>
 
         {/* Sub-text (mobile only) */}
-        <p className="hero-text md:hidden text-base text-muted-foreground max-w-md mx-auto font-sans leading-relaxed text-center">
-          Hola, soy <span className="text-foreground font-semibold">Diego</span>.
+        <p className="hero-text md:hidden text-base text-[#F2F0EF]/80 max-w-md mx-auto font-sans leading-relaxed text-center">
+          Hola, soy <span className="text-white font-semibold">Diego</span>.
           Creo aplicaciones web modernas y responsivas a la medida de tus necesidades.
         </p>
 
@@ -304,17 +304,17 @@ export function Hero() {
             href="#proyectos"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
-            className="hero-cta group relative inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:shadow-primary/35 transition-all duration-300 focus:outline-hidden focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="hero-cta group relative inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#F2F0EF] px-8 text-sm font-semibold text-[#245F73] shadow-lg shadow-black/10 hover:shadow-black/20 transition-all duration-300 focus:outline-hidden focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#245F73]"
           >
             Ver Proyectos
-            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
+            <ArrowRight className="w-4 h-4 text-[#245F73] transition-transform duration-300 group-hover:translate-x-1.5" />
           </motion.a>
 
           <motion.a
             href="#footer"
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.98 }}
-            className="hero-cta inline-flex h-12 w-full sm:w-auto items-center justify-center rounded-full border border-border bg-background/50 hover:bg-secondary backdrop-blur-xs px-8 text-sm font-semibold text-foreground transition-all duration-300 focus:outline-hidden focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="hero-cta inline-flex h-12 w-full sm:w-auto items-center justify-center rounded-full border border-white/30 bg-transparent hover:bg-white/10 backdrop-blur-xs px-8 text-sm font-semibold text-white transition-all duration-300 focus:outline-hidden focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#245F73]"
           >
             Hablemos
           </motion.a>
@@ -322,10 +322,10 @@ export function Hero() {
       </div>
 
       {/* Scroll indicator */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-muted-foreground/60 hidden md:flex flex-col items-center gap-1.5 animate-bounce">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/60 hidden md:flex flex-col items-center gap-1.5 animate-bounce">
         <span className="text-[10px] tracking-widest uppercase font-semibold">Scroll</span>
-        <div className="w-1.5 h-6 rounded-full border border-border/80 flex justify-center p-0.5">
-          <div className="w-1 h-1.5 rounded-full bg-primary" />
+        <div className="w-1.5 h-6 rounded-full border border-white/40 flex justify-center p-0.5">
+          <div className="w-1 h-1.5 rounded-full bg-white" />
         </div>
       </div>
     </section>

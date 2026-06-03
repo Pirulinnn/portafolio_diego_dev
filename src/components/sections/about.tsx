@@ -42,10 +42,10 @@ export function About() {
           transition={{ type: "spring", stiffness: 100, damping: 15 }}
           className="space-y-4 mb-16"
         >
-          <span className="text-xs font-semibold tracking-widest text-primary uppercase">
+          <span className="text-xs font-semibold tracking-widest text-[#F2F0EF]/70 uppercase">
             02 / EXPERIENCIA & TECNOLOGÍAS
           </span>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-antonio font-bold tracking-tight uppercase">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-antonio font-bold tracking-tight uppercase text-white">
             Sobre Mí
           </h2>
         </motion.div>
@@ -61,12 +61,12 @@ export function About() {
           {/* Left Column: Reserved space for the floating ProfileCard on Desktop */}
           <div className="hidden lg:flex lg:col-span-4 relative min-h-[480px] justify-center">
             {/* Docking station card layout slot */}
-            <div id="profile-card-dock" className="mt-[140px] w-[295px] aspect-[3/4] rounded-3xl border border-dashed border-primary/20 bg-primary/[0.01] flex flex-col items-center justify-center p-6 text-center select-none pointer-events-none transition-all duration-500 self-start">
-              <div className="w-10 h-10 rounded-full border border-primary/20 flex items-center justify-center mb-3">
-                <div className="w-2 h-2 rounded-full bg-primary/40 animate-pulse" />
+            <div id="profile-card-dock" className="mt-[140px] w-[295px] aspect-[3/4] rounded-3xl border border-dashed border-white/20 bg-white/[0.02] flex flex-col items-center justify-center p-6 text-center select-none pointer-events-none transition-all duration-500 self-start">
+              <div className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center mb-3">
+                <div className="w-2 h-2 rounded-full bg-white/40 animate-pulse" />
               </div>
-              <span className="text-[9px] tracking-widest font-mono text-primary/30 uppercase">SISTEMA ACTIVO</span>
-              <span className="text-[11px] tracking-wider font-antonio font-bold text-muted-foreground/60 uppercase mt-0.5">PERFIL_DIEGO_CONECTADO</span>
+              <span className="text-[9px] tracking-widest font-mono text-white/30 uppercase">SISTEMA ACTIVO</span>
+              <span className="text-[11px] tracking-wider font-antonio font-bold text-[#F2F0EF]/60 uppercase mt-0.5">PERFIL_DIEGO_CONECTADO</span>
             </div>
           </div>
 
@@ -74,15 +74,15 @@ export function About() {
           <div className="lg:col-span-8 space-y-12">
             {/* Bio Section */}
             <motion.div variants={itemVariants} className="space-y-6">
-              <h3 className="text-2xl font-bold font-antonio uppercase tracking-tight text-foreground">
+              <h3 className="text-2xl font-bold font-antonio uppercase tracking-tight text-white">
                 Mi Trayectoria
               </h3>
-              <p className="text-base text-muted-foreground leading-relaxed">
+              <p className="text-base text-[#F2F0EF]/90 leading-relaxed">
                 Apasionado por la creación de aplicaciones web modernas, de alto rendimiento y estéticamente premium. 
                 Tengo experiencia desarrollando sistemas de gestión comercial a medida, implementando interfaces de usuario 
                 complejas altamente interactivas y estructurando bases de datos robustas.
               </p>
-              <p className="text-base text-muted-foreground leading-relaxed">
+              <p className="text-base text-[#F2F0EF]/90 leading-relaxed">
                 Mi enfoque se centra en crear soluciones de código limpio, interfaces de usuario de alta fidelidad 
                 con animaciones fluidas, y arquitecturas backend optimizadas que resuelvan problemas reales del negocio.
               </p>
@@ -92,28 +92,28 @@ export function About() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-12">
             {/* Timeline Experience */}
             <motion.div variants={itemVariants} className="space-y-6">
-              <h3 className="text-2xl font-bold font-antonio uppercase tracking-tight text-foreground">
+              <h3 className="text-2xl font-bold font-antonio uppercase tracking-tight text-white">
                 Experiencia
               </h3>
-              <div className="relative border-l border-border/80 pl-6 ml-2 space-y-8">
+              <div className="relative border-l border-white/20 pl-6 ml-2 space-y-8">
                 {experienceData.map((exp, idx) => (
                   <div key={idx} className="relative group">
                     {/* Timeline point indicator */}
-                    <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full border-2 border-primary bg-background group-hover:bg-primary transition-colors duration-300" />
+                    <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full border-2 border-white bg-[#245F73] group-hover:bg-white transition-colors duration-300" />
                     
                     <div className="space-y-2">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h4 className="text-base font-bold text-foreground flex items-center gap-2">
-                          <Briefcase className="w-4 h-4 text-muted-foreground" />
+                        <h4 className="text-base font-bold text-white flex items-center gap-2">
+                          <Briefcase className="w-4 h-4 text-white/70" />
                           {exp.role}
                         </h4>
-                        <span className="text-xs font-mono text-muted-foreground bg-secondary px-2 py-0.5 rounded-sm border border-border/20 flex items-center gap-1">
+                        <span className="text-xs font-mono text-[#F2F0EF] bg-white/10 px-2 py-0.5 rounded-sm border border-white/15 flex items-center gap-1">
                           <Calendar className="w-3 h-3" />
                           {exp.duration}
                         </span>
                       </div>
-                      <p className="text-sm font-semibold text-primary">{exp.company}</p>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{exp.description}</p>
+                      <p className="text-sm font-bold text-white/90">{exp.company}</p>
+                      <p className="text-sm text-[#F2F0EF]/80 leading-relaxed">{exp.description}</p>
                     </div>
                   </div>
                 ))}
@@ -123,7 +123,7 @@ export function About() {
             {/* Organized Tech Stack Cards */}
             <div className="space-y-6">
               <motion.div variants={itemVariants} className="space-y-4">
-                <h3 className="text-2xl font-bold font-antonio uppercase tracking-tight text-foreground">
+                <h3 className="text-2xl font-bold font-antonio uppercase tracking-tight text-white">
                   Habilidades Técnicas
                 </h3>
               </motion.div>

@@ -103,10 +103,10 @@ export function Contact() {
         transition={{ type: "spring", stiffness: 100, damping: 15 }}
         className="space-y-4 mb-12 sm:mb-16 text-center lg:text-left"
       >
-        <span className="text-xs font-semibold tracking-widest text-primary uppercase">
+        <span className="text-xs font-semibold tracking-widest text-[#F2F0EF]/60 uppercase">
           03 / COLABORACIÓN
         </span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-antonio font-bold tracking-tight uppercase">
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-antonio font-bold tracking-tight uppercase text-[#F2F0EF]">
           ¿Trabajamos juntos?
         </h2>
       </motion.div>
@@ -121,10 +121,10 @@ export function Contact() {
           className="lg:col-span-5 space-y-8"
         >
           <div className="space-y-4">
-            <h3 className="text-xl sm:text-2xl font-bold font-antonio uppercase tracking-tight text-foreground">
+            <h3 className="text-xl sm:text-2xl font-bold font-antonio uppercase tracking-tight text-[#F2F0EF]">
               ¡Hablemos de tu idea!
             </h3>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p className="text-sm sm:text-base text-[#F2F0EF]/80 leading-relaxed">
               Si tienes un proyecto en mente, buscas optimizar tus sistemas o simplemente quieres saludar,
               no dudes en ponerte en contacto. Responderé lo antes posible.
             </p>
@@ -208,10 +208,10 @@ export function Contact() {
                     <Button
                       onClick={resetForm}
                       variant="outline"
-                      className="rounded-xl px-6 h-10 text-xs font-semibold gap-1.5"
+                      className="rounded-xl px-6 h-10 text-xs font-semibold gap-1.5 text-[#1C1B1A] border-[#1C1B1A]/15 hover:bg-secondary/50 hover:text-[#1C1B1A] dark:text-[#1C1B1A] dark:border-[#1C1B1A]/15 dark:hover:bg-secondary/50"
                     >
                       Enviar otro mensaje
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 text-[#1C1B1A]" />
                     </Button>
                   </div>
                 </motion.div>

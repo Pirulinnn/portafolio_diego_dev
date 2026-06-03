@@ -38,7 +38,7 @@ export default function Home() {
             muted
             playsInline
             preload="auto"
-            className="absolute inset-0 w-full h-full object-cover pointer-events-none -z-50 opacity-35"
+            className="absolute inset-0 w-full h-full object-cover pointer-events-none -z-50 opacity-100"
           />
           {/* Sección Inicio (Hero) */}
           <SectionWrapper id="hero">

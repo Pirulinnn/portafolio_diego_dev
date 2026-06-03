@@ -19,16 +19,20 @@ export async function POST(request: Request) {
     const receiver = process.env.CONTACT_RECEIVER_EMAIL;
 
     if (!apiKey || !receiver) {
-      console.error("Missing Resend environment variables.");
+      console.error("Missing Resend environment variables. RESEND_API_KEY status:", !!apiKey, "CONTACT_RECEIVER_EMAIL status:", !!receiver);
       return NextResponse.json(
         { error: "La configuración de correo del servidor no es válida." },
         { status: 500 }
       );
     }
 
+    const fromEmail = process.env.NODE_ENV === "production"
+      ? "onboarding@resend.dev"
+      : "onboarding@resend.dev"; // Replace with 'contacto@diego.dev' ONLY if DNS is verified
+
     // Send email using Resend HTTP API
     const { data, error } = await resend.emails.send({
-      from: "Portfolio Contact <onboarding@resend.dev>",
+      from: `Portfolio Contact <${fromEmail}>`,
       replyTo: email,
       to: receiver,
       subject: `Nuevo mensaje de contacto de ${name} (Portafolio)`,
@@ -54,7 +58,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true });
   } catch (error: any) {
-    console.error("Error sending email:", error);
+    console.error("Resend API Error:", error);
     return NextResponse.json(
       { error: error?.message || "Ocurrió un error al enviar el correo." },
       { status: 500 }

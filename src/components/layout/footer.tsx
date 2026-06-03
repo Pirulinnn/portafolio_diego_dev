@@ -6,7 +6,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer id="footer" className="relative w-full overflow-hidden bg-[#5a915e] text-white">
+    <footer id="footer" className="relative w-full overflow-hidden bg-[#733E24] text-[#F2F0EF]">
       {/* Ripple Background Graphics */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
         <style dangerouslySetInnerHTML={{__html: `
@@ -17,62 +17,62 @@ export function Footer() {
           }
         `}} />
         <div 
-          className="absolute rounded-full bg-white" 
+          className="absolute rounded-full bg-[#F2F0EF]" 
           style={{ 
             width: '1000px', 
             height: '1000px', 
             left: '-500px', 
             bottom: '-500px', 
-            opacity: 0.2,
-            boxShadow: '0px 0px 1px 0px #508fb9',
+            opacity: 0.15,
+            boxShadow: '0px 0px 1px 0px #733E24',
             animation: 'ripple-anim 15s infinite ease-in-out'
           }}
         />
         <div 
-          className="absolute rounded-full bg-white" 
+          className="absolute rounded-full bg-[#F2F0EF]" 
           style={{ 
             width: '800px', 
             height: '800px', 
             left: '-400px', 
             bottom: '-400px', 
-            opacity: 0.5,
-            boxShadow: '0px 0px 1px 0px #508fb9',
+            opacity: 0.3,
+            boxShadow: '0px 0px 1px 0px #733E24',
             animation: 'ripple-anim 15s infinite ease-in-out'
           }}
         />
         <div 
-          className="absolute rounded-full bg-white" 
+          className="absolute rounded-full bg-[#F2F0EF]" 
           style={{ 
             width: '600px', 
             height: '600px', 
             left: '-300px', 
             bottom: '-300px', 
-            opacity: 0.7,
-            boxShadow: '0px 0px 1px 0px #508fb9',
+            opacity: 0.45,
+            boxShadow: '0px 0px 1px 0px #733E24',
             animation: 'ripple-anim 15s infinite ease-in-out'
           }}
         />
         <div 
-          className="absolute rounded-full bg-white" 
+          className="absolute rounded-full bg-[#F2F0EF]" 
           style={{ 
             width: '400px', 
             height: '400px', 
             left: '-200px', 
             bottom: '-200px', 
-            opacity: 0.8,
-            boxShadow: '0px 0px 1px 0px #508fb9',
+            opacity: 0.6,
+            boxShadow: '0px 0px 1px 0px #733E24',
             animation: 'ripple-anim 15s infinite ease-in-out'
           }}
         />
         <div 
-          className="absolute rounded-full bg-white" 
+          className="absolute rounded-full bg-[#F2F0EF]" 
           style={{ 
             width: '200px', 
             height: '200px', 
             left: '-100px', 
             bottom: '-100px', 
-            opacity: 0.9,
-            boxShadow: '0px 0px 1px 0px #508fb9',
+            opacity: 0.7,
+            boxShadow: '0px 0px 1px 0px #733E24',
             animation: 'ripple-anim 15s infinite ease-in-out'
           }}
         />
@@ -88,41 +88,41 @@ export function Footer() {
         <div className="h-12 sm:h-20" />
 
         {/* 4. Bottom Content Footer Grid */}
-        <div className="border-t border-white/15 pt-10 sm:pt-14 max-w-6xl mx-auto px-6">
+        <div className="border-t border-[#F2F0EF]/15 pt-10 sm:pt-14 max-w-6xl mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 items-start">
 
             {/* Column 1: Branding, Copyright & Status */}
             <div className="space-y-4">
               <div className="flex flex-col gap-1">
-                <p className="text-sm font-antonio tracking-widest text-white font-bold">
-                  DIEGO<span className="text-white/60">.</span>DEV
+                <p className="text-sm font-antonio tracking-widest text-[#F2F0EF] font-bold">
+                  DIEGO<span className="text-[#F2F0EF]/60">.</span>DEV
                 </p>
-                <p className="text-xs text-white/70 font-medium">
+                <p className="text-xs text-[#F2F0EF]/70 font-medium">
                   © {currentYear} Todos los derechos reservados.
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 bg-white/10 border border-white/15 px-4 py-2 rounded-full w-fit backdrop-blur-xs">
+              <div className="flex items-center gap-3 bg-[#F2F0EF]/10 border border-[#F2F0EF]/15 px-4 py-2 rounded-full w-fit backdrop-blur-xs">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
-                <span className="text-xs font-semibold text-white/90">
+                <span className="text-xs font-semibold text-[#F2F0EF]/90">
                   Disponible para nuevos proyectos
                 </span>
               </div>
             </div>
 
             {/* Column 2: Direct contact details */}
-            <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-6 sm:gap-10 text-sm text-[#1C1B1A] lg:text-white">
+            <div className="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-6 sm:gap-10 text-sm text-[#F2F0EF]">
               {/* Email */}
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-[#1C1B1A]/10 lg:bg-white/10 border border-[#1C1B1A]/15 lg:border-white/15 rounded-lg text-[#1C1B1A] lg:text-white">
+                <div className="p-2 bg-[#F2F0EF]/10 border border-[#F2F0EF]/15 rounded-lg text-[#F2F0EF]">
                   <Mail className="h-4 w-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-[#1C1B1A]/60 lg:text-white/60 tracking-wider uppercase block">Correo</span>
-                  <a href={`mailto:${contactInfo.email}`} className="font-bold text-[#1C1B1A] lg:text-white hover:opacity-85 transition-opacity">
+                  <span className="text-[10px] font-bold text-[#F2F0EF]/60 tracking-wider uppercase block">Correo</span>
+                  <a href={`mailto:${contactInfo.email}`} className="font-bold text-[#F2F0EF] hover:opacity-85 transition-opacity">
                     {contactInfo.email}
                   </a>
                 </div>
@@ -130,12 +130,12 @@ export function Footer() {
 
               {/* Location */}
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-[#1C1B1A]/10 lg:bg-white/10 border border-[#1C1B1A]/15 lg:border-white/15 rounded-lg text-[#1C1B1A] lg:text-white">
+                <div className="p-2 bg-[#F2F0EF]/10 border border-[#F2F0EF]/15 rounded-lg text-[#F2F0EF]">
                   <MapPin className="h-4 w-4" />
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold text-[#1C1B1A]/60 lg:text-white/60 tracking-wider uppercase block">Ubicación</span>
-                  <span className="font-bold text-[#1C1B1A] lg:text-white">
+                  <span className="text-[10px] font-bold text-[#F2F0EF]/60 tracking-wider uppercase block">Ubicación</span>
+                  <span className="font-bold text-[#F2F0EF]">
                     {contactInfo.location}
                   </span>
                 </div>

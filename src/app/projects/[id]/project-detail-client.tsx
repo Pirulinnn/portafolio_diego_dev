@@ -244,11 +244,11 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
           </div>
         </div>
 
-        {/* Wave Curved Transition Divider filled with Dark Green (#2D352D) */}
+        {/* Wave Curved Transition Divider filled with Rich Mahogany (#733E24) */}
         <div className="absolute bottom-0 left-0 right-0 overflow-hidden pointer-events-none z-20" style={{ marginBottom: '-1px' }}>
           <svg
             viewBox="0 0 1440 200"
-            className="relative block w-full h-[60px] sm:h-[100px] md:h-[160px] lg:h-[200px] text-[#2D352D] fill-current"
+            className="relative block w-full h-[60px] sm:h-[100px] md:h-[160px] lg:h-[200px] text-[#733E24] fill-current"
             preserveAspectRatio="none"
             xmlns="http://www.w3.org/2000/svg"
           >
@@ -257,8 +257,8 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
         </div>
       </section>
 
-      {/* Main Content Layout (Info Section) - Sophisticated Dark Green Background */}
-      <section className="relative pt-24 sm:pt-32 pb-24 sm:pb-32 bg-[#2D352D] text-[#F4F3EF] transition-colors duration-500">
+      {/* Main Content Layout (Info Section) - Sophisticated Mahogany Background */}
+      <section className="relative pt-24 sm:pt-32 pb-24 sm:pb-32 bg-[#733E24] text-[#F2F0EF] transition-colors duration-500">
 
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-3 gap-12 lg:gap-16 relative z-30">
@@ -275,9 +275,9 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
                   El Problema de Negocio
                 </h2>
               </div>
-              <div className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#353E35]/65 backdrop-blur-sm relative overflow-hidden transition-all duration-300 group-hover:border-red-500/30 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+              <div className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#5E3019]/65 backdrop-blur-sm relative overflow-hidden transition-all duration-300 group-hover:border-red-500/30 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
                 <div className="absolute top-0 left-0 w-[2px] h-full bg-red-500/60" />
-                <p className="text-base sm:text-lg text-[#F4F3EF]/85 leading-relaxed">
+                <p className="text-base sm:text-lg text-[#F2F0EF]/85 leading-relaxed">
                   {project.problem}
                 </p>
               </div>
@@ -286,20 +286,20 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
             {/* Engineering Solution Card */}
             <div className="space-y-6 group">
               <div className="flex items-center gap-3">
-                <div className="p-2.5 bg-[#F4F3EF]/10 border border-[#F4F3EF]/20 rounded-xl">
-                  <Zap className="w-5 h-5 text-[#F4F3EF]" />
+                <div className="p-2.5 bg-[#F2F0EF]/10 border border-[#F2F0EF]/20 rounded-xl">
+                  <Zap className="w-5 h-5 text-[#F2F0EF]" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-antonio font-bold uppercase tracking-tight text-[#F4F3EF]">
+                <h2 className="text-2xl sm:text-3xl font-antonio font-bold uppercase tracking-tight text-[#F2F0EF]">
                   La Solución de Ingeniería
                 </h2>
               </div>
-              <div className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#353E35]/65 backdrop-blur-sm relative overflow-hidden transition-all duration-300 group-hover:border-white/20 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
+              <div className="p-6 sm:p-8 rounded-2xl border border-white/10 bg-[#5E3019]/65 backdrop-blur-sm relative overflow-hidden transition-all duration-300 group-hover:border-white/20 shadow-[0_4px_12px_rgba(0,0,0,0.05)]">
                 <div className="absolute top-0 left-0 w-[2px] h-full bg-primary-foreground" />
-                <p className="text-base sm:text-lg text-[#F4F3EF]/85 leading-relaxed mb-6">
+                <p className="text-base sm:text-lg text-[#F2F0EF]/85 leading-relaxed mb-6">
                   {project.solution}
                 </p>
                 <div className="h-px bg-white/10 my-6" />
-                <p className="text-base text-[#F4F3EF]/70 leading-relaxed">
+                <p className="text-base text-[#F2F0EF]/70 leading-relaxed">
                   {project.longDescription}
                 </p>
               </div>
@@ -311,7 +311,7 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
                 <div className="p-2.5 bg-blue-500/10 border border-blue-500/20 rounded-xl">
                   <Layers className="w-5 h-5 text-blue-400" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-antonio font-bold uppercase tracking-tight text-[#F4F3EF]">
+                <h2 className="text-2xl sm:text-3xl font-antonio font-bold uppercase tracking-tight text-[#F2F0EF]">
                   Arquitectura & Tecnologías
                 </h2>
               </div>
@@ -319,15 +319,15 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
                 {project.tags.map((tag) => (
                   <div
                     key={tag}
-                    className="group p-5 border border-white/10 rounded-xl bg-[#353E35]/65 hover:border-[#F4F3EF]/30 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.05)]"
+                    className="group p-5 border border-white/10 rounded-xl bg-[#5E3019]/65 hover:border-[#F2F0EF]/30 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.05)]"
                   >
                     <div className="flex items-center gap-3.5">
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#F4F3EF] shadow-[0_0_8px_rgba(244,243,239,0.35)] group-hover:scale-125 transition-transform duration-300" />
+                      <div className="w-2.5 h-2.5 rounded-full bg-[#F2F0EF] shadow-[0_0_8px_rgba(242,240,239,0.35)] group-hover:scale-125 transition-transform duration-300" />
                       <div>
-                        <span className="text-sm font-bold text-[#F4F3EF] tracking-wide block">
+                        <span className="text-sm font-bold text-[#F2F0EF] tracking-wide block">
                           {tag}
                         </span>
-                        <span className="text-[10px] text-[#F4F3EF]/50 tracking-wider uppercase">
+                        <span className="text-[10px] text-[#F2F0EF]/50 tracking-wider uppercase">
                           Tecnología Core
                         </span>
                       </div>
@@ -340,39 +340,39 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
 
           {/* Sidebar Column (1/3) */}
           <div className="lg:col-span-1">
-            <div className="p-6 sm:p-8 border border-white/10 rounded-2xl bg-[#353E35]/65 space-y-6 lg:sticky lg:top-28 transition-all duration-300 hover:border-white/20 shadow-[0_20px_40px_rgba(0,0,0,0.05)]">
-              <h3 className="text-sm font-antonio font-bold uppercase tracking-widest text-[#F4F3EF]/60 pb-2 border-b border-white/10">
+            <div className="p-6 sm:p-8 border border-white/10 rounded-2xl bg-[#5E3019]/65 space-y-6 lg:sticky lg:top-28 transition-all duration-300 hover:border-white/20 shadow-[0_20px_40px_rgba(0,0,0,0.05)]">
+              <h3 className="text-sm font-antonio font-bold uppercase tracking-widest text-[#F2F0EF]/60 pb-2 border-b border-white/10">
                 Ficha Técnica
               </h3>
 
               <div className="space-y-5">
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold tracking-widest text-[#F4F3EF]/50 uppercase">
+                  <span className="text-[10px] font-bold tracking-widest text-[#F2F0EF]/50 uppercase">
                     Año del Proyecto
                   </span>
-                  <p className="text-sm font-bold text-[#F4F3EF] font-mono">
+                  <p className="text-sm font-bold text-[#F2F0EF] font-mono">
                     {project.year}
                   </p>
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold tracking-widest text-[#F4F3EF]/50 uppercase">
+                  <span className="text-[10px] font-bold tracking-widest text-[#F2F0EF]/50 uppercase">
                     Categoría
                   </span>
-                  <p className="text-sm font-bold text-[#F4F3EF]">
+                  <p className="text-sm font-bold text-[#F2F0EF]">
                     {project.category}
                   </p>
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold tracking-widest text-[#F4F3EF]/50 uppercase">
+                  <span className="text-[10px] font-bold tracking-widest text-[#F2F0EF]/50 uppercase">
                     Stack Principal
                   </span>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="bg-[#2D352D] border border-white/10 text-[10px] font-bold text-[#F4F3EF]/75 px-2.5 py-0.5 rounded-full hover:border-[#F4F3EF]/30 transition-colors"
+                        className="bg-[#245F73] border border-white/10 text-[10px] font-bold text-[#F2F0EF]/75 px-2.5 py-0.5 rounded-full hover:border-[#F2F0EF]/30 transition-colors"
                       >
                         {tag}
                       </span>
@@ -381,10 +381,10 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
                 </div>
 
                 <div className="space-y-1">
-                  <span className="text-[10px] font-bold tracking-widest text-[#F4F3EF]/50 uppercase">
+                  <span className="text-[10px] font-bold tracking-widest text-[#F2F0EF]/50 uppercase">
                     Licencia / Tipo
                   </span>
-                  <p className="text-sm font-bold text-[#F4F3EF]">
+                  <p className="text-sm font-bold text-[#F2F0EF]">
                     Código Abierto (MIT)
                   </p>
                 </div>
@@ -395,24 +395,24 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
       </section>
 
       {/* Case Study Navigation Section - Dark background for styling continuity */}
-      <section className="pb-32 bg-[#2D352D] text-[#F4F3EF] relative">
+      <section className="pb-32 bg-[#733E24] text-[#F2F0EF] relative">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="h-px bg-white/10 mb-16" />
 
           {/* Next Case Study Link Card */}
-          <div className="group relative rounded-3xl overflow-hidden border border-white/10 bg-[#353E35]/65 p-8 sm:p-12 hover:border-white/20 transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.05)]">
+          <div className="group relative rounded-3xl overflow-hidden border border-white/10 bg-[#5E3019]/65 p-8 sm:p-12 hover:border-white/20 transition-all duration-500 shadow-[0_20px_40px_rgba(0,0,0,0.05)]">
             {/* Ambient Background Grid or Light */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#F4F3EF]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#F2F0EF]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
             
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
               <div className="space-y-3 max-w-2xl">
-                <span className="text-[10px] sm:text-xs font-bold tracking-widest text-[#F4F3EF]/60 uppercase">
+                <span className="text-[10px] sm:text-xs font-bold tracking-widest text-[#F2F0EF]/60 uppercase">
                   Siguiente Caso de Estudio
                 </span>
-                <h3 className="text-3xl sm:text-5xl font-antonio font-bold tracking-tight text-[#F4F3EF] uppercase group-hover:text-white transition-colors">
+                <h3 className="text-3xl sm:text-5xl font-antonio font-bold tracking-tight text-[#F2F0EF] uppercase group-hover:text-white transition-colors">
                   {nextProject.title}
                 </h3>
-                <p className="text-base text-[#F4F3EF]/70 leading-relaxed">
+                <p className="text-base text-[#F2F0EF]/70 leading-relaxed">
                   {nextProject.description}
                 </p>
               </div>
@@ -420,7 +420,7 @@ export function ProjectDetailClient({ project }: ProjectDetailClientProps) {
               <div className="flex-shrink-0">
                 <Link
                   href={`/projects/${nextProject.id}`}
-                  className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#F4F3EF] text-[#1C1B1A] group-hover:scale-110 shadow-lg shadow-white/5 transition-all duration-300"
+                  className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#F2F0EF] text-[#1C1B1A] group-hover:scale-110 shadow-lg shadow-white/5 transition-all duration-300"
                 >
                   <ArrowRight className="w-6 h-6 transform group-hover:translate-x-1 transition-transform" />
                 </Link>

@@ -33,13 +33,13 @@
   opacity: 0;
   width: 100%;
   height: 100%;
-  color: #F4F3EF; /* Light Ivory text for contrast */
+  color: #F2F0EF; /* Light Ivory text for contrast */
   display: flex;
   align-items: center;
   justify-content: center;
   transition: 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
   position: absolute;
-  background: #4A554A; /* Back background: Custom brand dark green/gray */
+  background: #245F73; /* Back background: Deep Nautical Blue */
   content: attr(data-back);
   transform: translateY(-50%) rotateX(90deg);
   transform-origin: bottom center;
@@ -55,7 +55,7 @@
   top: 0;
   left: 0;
   opacity: 1;
-  color: #F4F3EF; /* Light Ivory text for contrast */
+  color: #F2F0EF; /* Light Ivory text for contrast */
   display: flex;
   align-items: center;
   justify-content: center;
